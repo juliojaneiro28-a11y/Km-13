@@ -288,7 +288,7 @@ function drive(){
 }
 function menu(){
   mode='menu';an=null;dist=0;build();$('hud').hidden=$('pedal').hidden=$('choice').hidden=$('black').hidden=true;hush();
-  panel(`<h1>KM 13</h1><p class="dim">Horor psikologis. Ada jumpscare dan suara keras.</p>
+  panel(`<h1>KM 13</h1><p class="dim">Versi 7, tanpa suara narator</p><p class="dim">Horor psikologis. Ada jumpscare dan suara keras.</p>
   <p>Kamu menyetir sendirian hampir tengah malam. Kamu belum sadar bahwa jalan ini terus berulang.</p>
   <div class="row">${save?`<button id="cont">Lanjutkan (${save.name}, stage ${save.stage})</button>`:''}<button id="new">Mulai baru</button></div>`);
   if(save)$('cont').onclick=()=>{audio();drive()};
