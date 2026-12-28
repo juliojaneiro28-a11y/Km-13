@@ -112,14 +112,10 @@ const pick=a=>a[rnd(a.length)];
 const MID=['Perhatikan baik-baik...','Apakah rambu itu tadi seperti itu?','Jangan terlalu percaya pada ingatanmu.','Kamu merasa pernah lewat sini, bukan?','Jangan mengantuk...','Seseorang sedang memperhatikanmu... atau tidak.','Lihat spionmu. Atau jangan.'];
 const OPEN=['Stage satu. Semuanya dimulai lagi.','Jalan yang sama. Mungkin.','Kamu masih ingat bentuk aslinya?','Terus menyetir.','Setengah jalan. Tanganmu mulai dingin.','Sudah berapa lama kamu di sini?','Jangan berhenti sekarang.','Ada yang memanggil namamu.','Sedikit lagi...','Yang terakhir. Lihat dengan jujur.'];
 let subT;
-function hush(){clearTimeout(subT);$('sub').textContent='';try{speechSynthesis.cancel()}catch(e){}}
+function hush(){clearTimeout(subT);$('sub').textContent=''}
 function say(str,show=true){
   hush();if(show){$('sub').textContent=str;subT=setTimeout(()=>$('sub').textContent='',Math.max(3500,str.length*90))}
-  if(muted)return;
-  try{const u=new SpeechSynthesisUtterance(str),v=speechSynthesis.getVoices(),id=v.find(x=>/^(id|in)([-_]|$)/i.test(x.lang));
-    u.lang='id-ID';if(id)u.voice=id;u.rate=.78;u.pitch=.6;u.volume=.75;speechSynthesis.speak(u)}catch(e){}
 }
-try{speechSynthesis.getVoices()}catch(e){}
 
 /* ---------- gambar ---------- */
 let stung=false,anim=[],yaw=0,drag=null,ren,scn,cam,sky,world,moon2,moon1,pupil,pool=[],lampAt=[];
@@ -331,7 +327,7 @@ function ending(){
   setTimeout(()=>{$('m').hidden=false;$('m').onclick=menu},1200+L.length*3000);
 }
 $('go').onclick=()=>choose(false);$('back').onclick=()=>choose(true);
-$('mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('mute').textContent='Suara: '+(muted?'off':'on');if(muted)try{speechSynthesis.cancel()}catch(e){}};
+$('mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('mute').textContent='Suara: '+(muted?'off':'on')};
 function hold(id,set){const e=$(id),end=()=>{set(false);e.classList.remove('on')};
   e.onpointerdown=ev=>{ev.preventDefault();set(true);e.classList.add('on')};['pointerup','pointerleave','pointercancel'].forEach(n=>e.addEventListener(n,end));e.oncontextmenu=ev=>ev.preventDefault()}
 hold('gas',v=>fast=v);hold('rem',v=>slow=v);hold('mundur',v=>rev=v);
